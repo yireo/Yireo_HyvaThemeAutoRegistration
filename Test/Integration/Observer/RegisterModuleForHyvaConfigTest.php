@@ -17,6 +17,7 @@ use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\AppIsolation;
 use Magento\TestFramework\Fixture\ComponentsDir;
 use Magento\TestFramework\Fixture\DbIsolation;
+use Magento\TestFramework\ObjectManager as TestObjectManager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Yireo\HyvaThemeAutoRegistration\Observer\RegisterModuleForHyvaConfig;
@@ -188,6 +189,10 @@ class RegisterModuleForHyvaConfigTest extends TestCase
         $moduleList->method('getAll')->willReturn([]);
 
         $objectManager = ObjectManager::getInstance();
+        if (!$objectManager instanceof TestObjectManager) {
+            $this->fail('No integration test ObjectManager');
+        }
+
         $target = $objectManager->create(RegisterModuleForHyvaConfig::class, [
             'moduleList' => $moduleList,
             'moduleNames' => ['Foo_Bar1'],

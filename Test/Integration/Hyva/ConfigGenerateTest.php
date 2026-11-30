@@ -27,9 +27,7 @@ class ConfigGenerateTest extends TestCase
         $expectedPaths = array_column($config->getData('extensions'), 'src');
 
         $hyvaModulesConfig = ObjectManager::getInstance()->get(self::HYVA_MODULES_CONFIG);
-        $hyvaConfig = json_decode($hyvaModulesConfig->getJson(), true);
-        $this->assertIsArray($hyvaConfig);
-
+        $hyvaConfig = $hyvaModulesConfig->gatherConfigData();
         $hyvaPaths = array_column($hyvaConfig['extensions'] ?? [], 'src');
         foreach ($expectedPaths as $expectedPath) {
             $this->assertContains($expectedPath, $hyvaPaths, var_export($hyvaPaths, true));
